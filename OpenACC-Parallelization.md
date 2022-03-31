@@ -1,5 +1,505 @@
 # mod_moloch
 
+## 31/03/2022
+
+```
+pfesat:
+    116, include 'pfwsat.inc'
+           7, Generating implicit acc routine seq
+              Generating acc routine seq
+              Generating NVIDIA GPU code
+pfwsat:
+      2, Generating implicit acc routine seq
+         Generating acc routine seq
+         Generating NVIDIA GPU code
+allocate_moloch:
+    121, Generating enter data create(gzitak(:))
+    123, Generating enter data create(gzitakh(:))
+    125, Generating enter data create(p2d(:,:))
+    127, Generating enter data create(deltaw(:,:,:))
+    129, Generating enter data create(s(:,:,:))
+    131, Generating enter data create(wx(:,:,:))
+    133, Generating enter data create(zdiv2(:,:,:))
+    135, Generating enter data create(wwkw(:,:,:))
+    137, Generating enter data create(wz(:,:,:))
+    139, Generating enter data create(wfw(:,:))
+    141, Generating enter data create(p0(:,:,:))
+    143, Generating enter data create(zpby(:,:))
+    145, Generating enter data create(zpbw(:,:))
+    147, Generating enter data create(mx2(:,:))
+    149, Generating enter data create(rmu(:,:))
+    151, Generating enter data create(rmv(:,:))
+    153, Generating enter data create(coru(:,:))
+    157, Generating enter data create(tkex(:,:,:))
+    162, Generating enter data create(qen0(:,:,:),ten0(:,:,:))
+    171, Generating enter data create(vd(:,:,:))
+    175, Generating enter data create(zetav(:,:,:),zetau(:,:,:))
+init_moloch:
+    196, Generating enter data create(mu(:,:))
+    199, Generating enter data create(mx(:,:))
+    201, Generating enter data create(hx(:,:))
+    203, Generating enter data create(hy(:,:))
+    209, Generating enter data create(fmz(:,:,:))
+    211, Generating enter data create(fmzf(:,:,:))
+    213, Generating enter data create(pai(:,:,:))
+    215, Generating enter data create(tetav(:,:,:))
+    217, Generating enter data create(u(:,:,:))
+    219, Generating enter data create(ux(:,:,:))
+    221, Generating enter data create(v(:,:,:))
+    223, Generating enter data create(vx(:,:,:))
+    225, Generating enter data create(w(:,:,:))
+    227, Generating enter data create(tvirt(:,:,:))
+    229, Generating enter data create(zeta(:,:,:))
+    231, Generating enter data create(p(:,:,:))
+    233, Generating enter data create(t(:,:,:))
+    236, Generating enter data create(qx(:,:,:,:))
+    238, Generating enter data create(qsat(:,:,:))
+    240, Generating enter data create(qv(:,:,:))
+    243, Generating enter data create(qc(:,:,:))
+    248, Generating enter data create(qr(:,:,:),qi(:,:,:),qs(:,:,:))
+    259, Generating enter data create(tke(:,:,:))
+    263, Generating enter data create(trac(:,:,:,:))
+    266, Generating update device(zeta(:,:,:),zetau(:,:,:))
+    268, Generating update device(zetav(:,:,:),zeta(:,:,:))
+moloch:
+    313, Generating update device(pai(:,:,:),t(:,:,:))
+    315, Generating present(p(:,:,:),pai(:,:,:),t(:,:,:),qsat(:,:,:))
+         Generating NVIDIA GPU code
+        316, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        317,   ! blockidx%x threadidx%x collapsed
+        318,   ! blockidx%x threadidx%x collapsed
+    326, Generating update device(qc(:,:,:))
+    328, Generating update device(qr(:,:,:),qi(:,:,:),qs(:,:,:),qv(:,:,:))
+    329, Generating present(tvirt(:,:,:),t(:,:,:),qv(:,:,:),qs(:,:,:),qc(:,:,:),qi(:,:,:),qr(:,:,:))
+         Generating NVIDIA GPU code
+        330, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        331,   ! blockidx%x threadidx%x collapsed
+        332,   ! blockidx%x threadidx%x collapsed
+    351, Generating update device(qv(:,:,:))
+    352, Generating present(t(:,:,:),tvirt(:,:,:),qv(:,:,:),qc(:,:,:))
+         Generating NVIDIA GPU code
+        353, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        354,   ! blockidx%x threadidx%x collapsed
+        355,   ! blockidx%x threadidx%x collapsed
+    362, Generating present(tvirt(:,:,:),t(:,:,:),qv(:,:,:))
+         Generating NVIDIA GPU code
+        363, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        364,   ! blockidx%x threadidx%x collapsed
+        365,   ! blockidx%x threadidx%x collapsed
+    377, Generating present(pai(:,:,:),tvirt(:,:,:),tetav(:,:,:))
+         Generating NVIDIA GPU code
+        378, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        379,   ! blockidx%x threadidx%x collapsed
+        380,   ! blockidx%x threadidx%x collapsed
+    392, Generating present(ten0(:,:,:),qen0(:,:,:),t(:,:,:),qv(:,:,:))
+         Generating implicit create(ten0$f(1:ten0$sd,1:ten0$sd,1:ten0$sd)) [if not already present]
+    393, Loop is parallelizable
+         Generating NVIDIA GPU code
+        393,   ! blockidx%x threadidx%x auto-collapsed
+             !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+    393, Generating present(ten0(:,:,:),t(:,:,:),qv(:,:,:),qen0(:,:,:))
+         Generating implicit create(qen0$f(1:qen0$sd,1:qen0$sd,1:qen0$sd)) [if not already present]
+    394, Loop is parallelizable
+         Generating NVIDIA GPU code
+        394,   ! blockidx%x threadidx%x auto-collapsed
+             !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+    404, Generating present(pf(:,:,:),pai(:,:,:))
+         Generating implicit create(pf$f(1:pf$sd49,1:pf$sd49,1:pf$sd49)) [if not already present]
+    405, Loop is parallelizable
+         Generating NVIDIA GPU code
+        405,   ! blockidx%x threadidx%x auto-collapsed
+             !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+boundary:
+    674, Generating update device(vx(:,:,:),ux(:,:,:))
+filt3d:
+    682, Generating present(p2d(:,:),zdiv2(:,:,:))
+         Generating NVIDIA GPU code
+        684, !$acc loop gang ! blockidx%x
+        686, !$acc loop vector(128) collapse(2) ! threadidx%x
+        687,   ! threadidx%x collapsed
+        694, !$acc loop vector(128) collapse(2) ! threadidx%x
+        695,   ! threadidx%x collapsed
+    686, Loop is parallelizable
+    687, Loop is parallelizable
+    694, Loop is parallelizable
+    695, Loop is parallelizable
+filtpai:
+    707, Generating update self(pai(:,:,:))
+    709, Generating update device(pai(:,:,:))
+    711, Generating present(p2d(:,:),pai(:,:,:))
+         Generating NVIDIA GPU code
+        713, !$acc loop gang ! blockidx%x
+        715, !$acc loop vector(128) collapse(2) ! threadidx%x
+        716,   ! threadidx%x collapsed
+        723, !$acc loop vector(128) collapse(2) ! threadidx%x
+        724,   ! threadidx%x collapsed
+    715, Loop is parallelizable
+    716, Loop is parallelizable
+    723, Loop is parallelizable
+    724, Loop is parallelizable
+filttheta:
+    736, Generating update self(tetav(:,:,:))
+    738, Generating update device(tetav(:,:,:))
+    740, Generating present(p2d(:,:),tetav(:,:,:))
+         Generating NVIDIA GPU code
+        742, !$acc loop gang ! blockidx%x
+        744, !$acc loop vector(128) collapse(2) ! threadidx%x
+        745,   ! threadidx%x collapsed
+        752, !$acc loop vector(128) collapse(2) ! threadidx%x
+        753,   ! threadidx%x collapsed
+    744, Loop is parallelizable
+    745, Loop is parallelizable
+    752, Loop is parallelizable
+    753, Loop is parallelizable
+sound:
+    785, Generating update self(tetav(:,:,:))
+    787, Generating update device(tetav(:,:,:))
+    794, Generating update self(u(:,:,:),v(:,:,:))
+    800, Generating update device(u(:,:,:),v(:,:,:))
+    802, Generating present(hy(:,:),u(:,:,:),hx(:,:),w(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+        804, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+        805,   ! blockidx%x threadidx%x collapsed
+    812, Generating present(w(:,:,:),s(:,:,:))
+         Generating NVIDIA GPU code
+        814, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+        815,   ! blockidx%x threadidx%x collapsed
+    823, Generating present(s(:,:,:),gzitak(:),v(:,:,:),u(:,:,:),hx(:,:),hy(:,:))
+         Generating NVIDIA GPU code
+        825, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        826,   ! blockidx%x threadidx%x collapsed
+        827,   ! blockidx%x threadidx%x collapsed
+    842, Generating present(rmv(:,:),u(:,:,:),mx(:,:),zdiv2(:,:,:),v(:,:,:),fmz(:,:,:))
+         Generating NVIDIA GPU code
+        844, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        845,   ! blockidx%x threadidx%x collapsed
+        846,   ! blockidx%x threadidx%x collapsed
+    861, Generating present(rmv(:,:),mx2(:,:),u(:,:,:),rmu(:,:),zdiv2(:,:,:),v(:,:,:),fmz(:,:,:))
+         Generating NVIDIA GPU code
+        863, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        864,   ! blockidx%x threadidx%x collapsed
+        865,   ! blockidx%x threadidx%x collapsed
+    880, Generating update self(zdiv2(:,:,:))
+    882, Generating update device(zdiv2(:,:,:))
+    887, Generating present(zdiv2(:,:,:),s(:,:,:),fmz(:,:,:))
+         Generating NVIDIA GPU code
+        889, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        890,   ! blockidx%x threadidx%x collapsed
+        891,   ! blockidx%x threadidx%x collapsed
+    903, Generating present(tetav(:,:,:),fmz(:,:,:),t(:,:,:),pai(:,:,:),qsat(:,:,:),fmzf(:,:,:),zdiv2(:,:,:),wwkw(:,:,:),ffilt(:),deltaw(:,:,:),w(:,:,:))
+         Generating NVIDIA GPU code
+        905, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+        906,   ! blockidx%x threadidx%x collapsed
+    903, Generating implicit copyin(qv(jci1:jci2,ici1:ici2,k)) [if not already present]
+    945, Generating present(deltaw(:,:,:),wwkw(:,:,:),w(:,:,:))
+         Generating NVIDIA GPU code
+        947, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+        948,   ! blockidx%x threadidx%x collapsed
+    957, Generating present(zdiv2(:,:,:),w(:,:,:),fmz(:,:,:))
+         Generating NVIDIA GPU code
+        959, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+        960,   ! blockidx%x threadidx%x collapsed
+        961,   ! blockidx%x threadidx%x collapsed
+    998, Generating present(zdiv2(:,:,:),pai(:,:,:))
+         Generating NVIDIA GPU code
+       1000, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1001,   ! blockidx%x threadidx%x collapsed
+       1002,   ! blockidx%x threadidx%x collapsed
+   1009, Generating update self(pai(:,:,:),deltaw(:,:,:))
+   1012, Generating update device(pai(:,:,:),deltaw(:,:,:))
+   1016, Generating present(hx(:,:),coru(:,:),pai(:,:,:),vd(:,:,:),u(:,:,:),tetav(:,:,:),gzitakh(:),deltaw(:,:,:),mu(:,:))
+         Generating NVIDIA GPU code
+       1018, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1019,   ! blockidx%x threadidx%x collapsed
+       1020,   ! blockidx%x threadidx%x collapsed
+   1037, Generating present(corv(:,:),pai(:,:,:),tetav(:,:,:),v(:,:,:),ud(:,:,:),gzitakh(:),deltaw(:,:,:),hy(:,:))
+         Generating NVIDIA GPU code
+       1039, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1040,   ! blockidx%x threadidx%x collapsed
+       1041,   ! blockidx%x threadidx%x collapsed
+   1059, Generating present(hx(:,:),coru(:,:),pai(:,:,:),vd(:,:,:),u(:,:,:),tetav(:,:,:),gzitakh(:),deltaw(:,:,:),mu(:,:))
+         Generating NVIDIA GPU code
+       1061, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1062,   ! blockidx%x threadidx%x collapsed
+       1063,   ! blockidx%x threadidx%x collapsed
+   1079, Generating present(hy(:,:),corv(:,:),pai(:,:,:),tetav(:,:,:),v(:,:,:),ud(:,:,:),gzitakh(:),deltaw(:,:,:),mv(:,:))
+         Generating NVIDIA GPU code
+       1081, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1082,   ! blockidx%x threadidx%x collapsed
+       1083,   ! blockidx%x threadidx%x collapsed
+   1106, Generating present(fmzf(:,:,:),w(:,:,:),s(:,:,:))
+         Generating NVIDIA GPU code
+       1108, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1109,   ! blockidx%x threadidx%x collapsed
+       1110,   ! blockidx%x threadidx%x collapsed
+   1116, Generating present(s(:,:,:))
+         Generating NVIDIA GPU code
+       1118, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1119,   ! blockidx%x threadidx%x collapsed
+   1124, Generating present(s(:,:,:))
+         Generating NVIDIA GPU code
+       1126, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1127,   ! blockidx%x threadidx%x collapsed
+advection:
+   1141, Generating update device(ux(:,:,:),vx(:,:,:))
+rdeno:
+   1184, Generating implicit acc routine seq
+         Generating acc routine seq
+         Generating NVIDIA GPU code
+wafone:
+   1214, Generating present(wfw(:,:))
+         Generating NVIDIA GPU code
+       1215, !$acc loop vector(128) ! threadidx%x
+   1215, Loop is parallelizable
+   1221, Generating present(s(:,:,:),fmzf(:,:,:),pp(:,:,:),fmz(:,:,:),wfw(:,:),wz(:,:,:))
+         Generating NVIDIA GPU code
+       1223, !$acc loop gang ! blockidx%x
+       1225, !$acc loop seq
+       1227, !$acc loop vector(128) ! threadidx%x
+       1250, !$acc loop vector(128) ! threadidx%x
+       1256, !$acc loop seq
+       1258, !$acc loop vector(128) ! threadidx%x
+   1225, Complex loop carried dependence of s,pp prevents parallelization
+         Loop carried dependence of pp prevents parallelization
+         Loop carried backward dependence of pp prevents vectorization
+         Loop carried reuse of pp prevents parallelization
+         Complex loop carried dependence of wfw prevents parallelization
+   1227, Loop is parallelizable
+   1250, Loop is parallelizable
+   1256, Complex loop carried dependence of fmz,fmzf,pp,s,wfw,wz prevents parallelization
+   1258, Loop is parallelizable
+   1275, Generating present(fmz(:,:,:),wz(:,:,:),wfw(:,:),s(:,:,:),fmzf(:,:,:))
+         Generating NVIDIA GPU code
+       1277, !$acc loop gang ! blockidx%x
+       1279, !$acc loop seq
+       1281, !$acc loop vector(128) ! threadidx%x
+       1304, !$acc loop vector(128) ! threadidx%x
+       1310, !$acc loop seq
+       1312, !$acc loop vector(128) ! threadidx%x
+   1279, Complex loop carried dependence of s,wz prevents parallelization
+         Loop carried dependence of wz prevents parallelization
+         Loop carried backward dependence of wz prevents vectorization
+         Loop carried reuse of wz prevents parallelization
+         Complex loop carried dependence of wfw prevents parallelization
+   1281, Loop is parallelizable
+   1304, Loop is parallelizable
+   1310, Complex loop carried dependence of fmz,fmzf,s,wfw,wz prevents parallelization
+   1312, Loop is parallelizable
+   1330, Generating present(wz(:,:,:))
+         Generating NVIDIA GPU code
+       1331, !$acc loop seq
+       1332, !$acc loop vector(128) ! threadidx%x
+   1331, Loop is parallelizable
+   1332, Loop is parallelizable
+   1339, Generating present(wz(:,:,:))
+         Generating NVIDIA GPU code
+       1340, !$acc loop seq
+       1341, !$acc loop vector(128) ! threadidx%x
+   1340, Loop is parallelizable
+   1341, Loop is parallelizable
+   1348, Generating update self(wz(:,:,:))
+   1350, Generating update device(wz(:,:,:))
+   1356, Generating present(pp(:,:,:),rmv(:,:),zpby(:,:),wz(:,:,:),v(:,:,:),fmz(:,:,:),mx(:,:),p0(:,:,:))
+         Generating NVIDIA GPU code
+       1358, !$acc loop gang ! blockidx%x
+       1360, !$acc loop seq
+       1362, !$acc loop vector(128) ! threadidx%x
+       1383, !$acc loop seq
+       1385, !$acc loop vector(128) ! threadidx%x
+   1360, Complex loop carried dependence of v,wz prevents parallelization
+         Loop carried dependence of wz prevents parallelization
+         Loop carried backward dependence of wz prevents vectorization
+         Loop carried reuse of wz prevents parallelization
+         Complex loop carried dependence of zpby prevents parallelization
+   1362, Loop is parallelizable
+   1383, Complex loop carried dependence of mx,rmv,pp,fmz,v,zpby,wz,p0 prevents parallelization
+   1385, Loop is parallelizable
+   1407, Generating present(p0(:,:,:))
+         Generating NVIDIA GPU code
+       1408, !$acc loop seq
+       1409, !$acc loop vector(128) ! threadidx%x
+   1408, Loop is parallelizable
+   1409, Loop is parallelizable
+   1417, Generating present(p0(:,:,:))
+         Generating NVIDIA GPU code
+       1418, !$acc loop seq
+       1419, !$acc loop vector(128) ! threadidx%x
+   1418, Loop is parallelizable
+   1419, Loop is parallelizable
+   1430, Generating present(p0(:,:,:),fmz(:,:,:),zpbw(:,:),u(:,:,:),pp(:,:,:),mu(:,:))
+         Generating NVIDIA GPU code
+       1432, !$acc loop gang ! blockidx%x
+       1434, !$acc loop vector(128) ! threadidx%x
+       1436, !$acc loop seq
+       1457, !$acc loop vector(128) ! threadidx%x
+       1459, !$acc loop seq
+   1434, Loop is parallelizable
+   1457, Loop is parallelizable
+   1483, Generating present(pp(:,:,:),p0(:,:,:),rmv(:,:),zpby(:,:),wz(:,:,:),v(:,:,:),mx2(:,:))
+         Generating NVIDIA GPU code
+       1485, !$acc loop gang ! blockidx%x
+       1487, !$acc loop seq
+       1489, !$acc loop vector(128) ! threadidx%x
+       1509, !$acc loop seq
+       1511, !$acc loop vector(128) ! threadidx%x
+   1483, Generating implicit copyin(fmz(:,:,:)) [if not already present]
+   1487, Complex loop carried dependence of v,rmv,wz prevents parallelization
+         Loop carried dependence of wz prevents parallelization
+         Loop carried backward dependence of wz prevents vectorization
+         Loop carried reuse of wz prevents parallelization
+         Complex loop carried dependence of zpby prevents parallelization
+   1489, Loop is parallelizable
+   1509, Complex loop carried dependence of fmz,rmv,pp,v,zpby,wz,p0,mx2 prevents parallelization
+   1511, Loop is parallelizable
+   1532, Generating present(p0(:,:,:))
+         Generating NVIDIA GPU code
+       1534, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1535,   ! blockidx%x threadidx%x collapsed
+   1543, Generating present(p0(:,:,:))
+         Generating NVIDIA GPU code
+       1545, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1546,   ! blockidx%x threadidx%x collapsed
+   1553, Generating update self(p0(:,:,:))
+   1555, Generating update device(p0(:,:,:))
+   1559, Generating present(pp(:,:,:),p0(:,:,:),zpbw(:,:),u(:,:,:),rmu(:,:),mx2(:,:))
+         Generating NVIDIA GPU code
+       1561, !$acc loop gang ! blockidx%x
+       1563, !$acc loop vector(128) ! threadidx%x
+       1565, !$acc loop seq
+       1586, !$acc loop vector(128) ! threadidx%x
+       1588, !$acc loop seq
+   1559, Generating implicit copyin(fmz(:,:,:)) [if not already present]
+   1563, Loop is parallelizable
+   1586, Loop is parallelizable
+wstagtox:
+   1890, Generating present(w(:,:,:),wx(:,:,:))
+         Generating NVIDIA GPU code
+       1892, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1893,   ! blockidx%x threadidx%x collapsed
+       1894,   ! blockidx%x threadidx%x collapsed
+   1901, Generating present(wx(:,:,:),w(:,:,:))
+         Generating NVIDIA GPU code
+       1903, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1904,   ! blockidx%x threadidx%x collapsed
+xtowstag:
+   1918, Generating present(w(:,:,:),wx(:,:,:))
+         Generating NVIDIA GPU code
+       1920, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1921,   ! blockidx%x threadidx%x collapsed
+       1922,   ! blockidx%x threadidx%x collapsed
+   1929, Generating present(wx(:,:,:),w(:,:,:))
+         Generating NVIDIA GPU code
+       1931, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1932,   ! blockidx%x threadidx%x collapsed
+xtoustag:
+   1946, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       1948, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1949,   ! blockidx%x threadidx%x collapsed
+       1950,   ! blockidx%x threadidx%x collapsed
+   1958, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       1960, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1961,   ! blockidx%x threadidx%x collapsed
+   1968, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       1970, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       1971,   ! blockidx%x threadidx%x collapsed
+xtovstag:
+   1985, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       1987, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       1988,   ! blockidx%x threadidx%x collapsed
+       1989,   ! blockidx%x threadidx%x collapsed
+   1997, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       1999, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2000,   ! blockidx%x threadidx%x collapsed
+   2007, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2009, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2010,   ! blockidx%x threadidx%x collapsed
+xtouvstag:
+   2024, Generating update self(vx(:,:,:),ux(:,:,:))
+   2027, Generating update device(vx(:,:,:),ux(:,:,:))
+   2030, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2032, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2033,   ! blockidx%x threadidx%x collapsed
+       2034,   ! blockidx%x threadidx%x collapsed
+   2042, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2044, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2045,   ! blockidx%x threadidx%x collapsed
+   2052, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2054, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2055,   ! blockidx%x threadidx%x collapsed
+   2063, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2065, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2066,   ! blockidx%x threadidx%x collapsed
+       2067,   ! blockidx%x threadidx%x collapsed
+   2075, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2077, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2078,   ! blockidx%x threadidx%x collapsed
+   2085, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2087, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2088,   ! blockidx%x threadidx%x collapsed
+uvstagtox:
+   2102, Generating update self(v(:,:,:),u(:,:,:))
+   2105, Generating update device(v(:,:,:),u(:,:,:))
+   2108, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2110, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2111,   ! blockidx%x threadidx%x collapsed
+       2112,   ! blockidx%x threadidx%x collapsed
+   2120, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2122, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2123,   ! blockidx%x threadidx%x collapsed
+   2130, Generating present(ux(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2132, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2133,   ! blockidx%x threadidx%x collapsed
+   2141, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2143, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2144,   ! blockidx%x threadidx%x collapsed
+       2145,   ! blockidx%x threadidx%x collapsed
+   2153, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2155, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2156,   ! blockidx%x threadidx%x collapsed
+   2163, Generating present(vx(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2165, !$acc loop gang, vector(128) collapse(2) ! blockidx%x threadidx%x
+       2166,   ! blockidx%x threadidx%x collapsed
+divdamp:
+   2182, Generating present(rmu(:,:),u(:,:,:),zdiv2(:,:,:))
+         Generating NVIDIA GPU code
+       2184, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2185,   ! blockidx%x threadidx%x collapsed
+       2186,   ! blockidx%x threadidx%x collapsed
+   2193, Generating present(zdiv2(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2195, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2196,   ! blockidx%x threadidx%x collapsed
+       2197,   ! blockidx%x threadidx%x collapsed
+   2205, Generating present(rmu(:,:),zdiv2(:,:,:),u(:,:,:))
+         Generating NVIDIA GPU code
+       2207, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2208,   ! blockidx%x threadidx%x collapsed
+       2209,   ! blockidx%x threadidx%x collapsed
+   2216, Generating present(rmv(:,:),zdiv2(:,:,:),v(:,:,:))
+         Generating NVIDIA GPU code
+       2218, !$acc loop gang, vector(128) collapse(3) ! blockidx%x threadidx%x
+       2219,   ! blockidx%x threadidx%x collapsed
+       2220,   ! blockidx%x threadidx%x collapsed
+```
+
 ## 30/03/2022
 
 ```
